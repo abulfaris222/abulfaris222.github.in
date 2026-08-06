@@ -776,29 +776,53 @@ document.addEventListener('DOMContentLoaded', () => {
    * 9. CONTACT FORM TRANSMISSION HANDLER
    * ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('contact-form');
-  const formStatus = document.getElementById('form-status');
-  const submitBtn = document.getElementById('submit-btn');
+const formStatus = document.getElementById('form-status');
+const submitBtn = document.getElementById('submit-btn');
 
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+if (contactForm) {
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
 
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span><i class="fa-solid fa-spinner fa-spin"></i> TRANSMITTING...</span>`;
-      playSynthBeep(1000, 'sine', 0.2);
+    submitBtn.disabled = true;
+    submitBtn.innerHTML =
+      `<span><i class="fa-solid fa-spinner fa-spin"></i> TRANSMITTING...</span>`;
 
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span><i class="fa-solid fa-paper-plane"></i> TRANSMIT MESSAGE</span>`;
+    emailjs.send(
+      "SERVICE_yn3z9ca",
+      "template_nixb5l5",
+      {
+        from_name: document.getElementById("form-name").value,
+        reply_to: document.getElementById("form-email").value,
+        subject: document.getElementById("form-subject").value,
+        message: document.getElementById("form-message").value,
+      }
+    )
+    .then(() => {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML =
+        `<span><i class="fa-solid fa-paper-plane"></i> TRANSMIT MESSAGE</span>`;
 
-        formStatus.className = 'form-status-box success';
-        formStatus.innerHTML = `<i class="fa-solid fa-circle-check"></i> MESSAGE TRANSMITTED SUCCESSFULLY TO ABUL FARIS!`;
-        formStatus.classList.remove('hidden');
+      formStatus.className = "form-status-box success";
+      formStatus.innerHTML =
+        `<i class="fa-solid fa-circle-check"></i> MESSAGE SENT SUCCESSFULLY!`;
 
-        contactForm.reset();
-        playSynthBeep(1200, 'sine', 0.25);
-      }, 1400);
+      formStatus.classList.remove("hidden");
+      contactForm.reset();
+    })
+    .catch((error) => {
+      console.error(error);
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML =
+        `<span><i class="fa-solid fa-paper-plane"></i> TRANSMIT MESSAGE</span>`;
+
+      formStatus.className = "form-status-box error";
+      formStatus.innerHTML =
+        `<i class="fa-solid fa-circle-xmark"></i> FAILED TO SEND MESSAGE.`;
+
+      formStatus.classList.remove("hidden");
     });
-  }
+  });
+}
 
 });
