@@ -788,7 +788,7 @@ if (contactForm) {
       `<span><i class="fa-solid fa-spinner fa-spin"></i> TRANSMITTING...</span>`;
 
     emailjs.send(
-      "SERVICE_yn3z9ca",
+      "service_yn3z9ca",
       "template_nixb5l5",
       {
         from_name: document.getElementById("form-name").value,
