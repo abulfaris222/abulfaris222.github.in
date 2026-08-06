@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abul Faris | Mechanical Engineering Portfolio | Rajalakshmi Institute Of Technology</title>
+  <meta name="description" content="Portfolio of Abul Faris, 2nd Year Mechanical Engineering Student at Rajalakshmi Institute of Technology. Interactive CAD models, kinematics, FEA, CFD, and robotics projects with super web animations.">
+  <meta name="keywords" content="Abul Faris, Rajalakshmi Institute of Technology, Mechanical Engineering, CAD, SolidWorks, FEA, Kinematics, Portfolio, Chennai Engineering Student">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring">
+    <div class="cursor-crosshair"></div>
+  </div>
+
+  <!-- Interactive Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Header Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <div class="logo-gear"><i class="fa-solid fa-gear spinning-gear"></i></div>
+        <div class="logo-text">
+          <span class="logo-name">ABUL FARIS</span>
+          <span class="logo-sub">RIT MECHANICAL '29</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about" class="nav-link"><i class="fa-solid fa-user-gear"></i> About</a>
+        <a href="#education" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> RIT Education</a>
+        <a href="#skills" class="nav-link"><i class="fa-solid fa-microchip"></i> CAD & Skills</a>
+        <a href="#projects" class="nav-link"><i class="fa-solid fa-cubes"></i> Projects</a>
+        <a href="#workbench" class="nav-link"><i class="fa-solid fa-gauge-high"></i> CAD Sandbox</a>
+        <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-btn" class="icon-btn" title="Toggle High-Contrast Glow Mode">
+          <i class="fa-solid fa-bolt" id="theme-icon"></i>
+        </button>
+        <a href="#contact" class="cta-btn pulse-glow">
+          <span>Hire / Collaborate</span>
+          <i class="fa-solid fa-arrow-right-long"></i>
+        </a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-container">
+        
+        <div class="hero-content" data-reveal="left">
+          <div class="hud-badge">
+            <span class="pulse-dot"></span>
+            <span>RAJALAKSHMI INSTITUTE OF TECHNOLOGY</span>
+            <span class="badge-separator">|</span>
+            <span class="highlight-txt">MECHANICAL DEPT</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="greeting">HELLO, I'M</span>
+            <span class="name-glitch" data-text="ABUL FARIS">ABUL FARIS</span>
+          </h1>
+
+          <div class="hero-subtitle-container">
+            <span class="subtitle-prefix">&gt;_ </span>
+            <span id="typed-text" class="typed-text"></span>
+            <span class="typing-cursor">|</span>
+          </div>
+
+          <p class="hero-description">
+            A passionate <strong>Second Year Mechanical Engineering Student</strong> at 
+            <strong>Rajalakshmi Institute Of Technology</strong>. Specializing in 3D CAD design, 
+            Kinematics, Computational Fluid Dynamics (CFD), Finite Element Analysis (FEA), 
+            and Mechatronics Automation. Bridging physical mechanics with digital precision.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-value" data-count="15">0</div>
+              <div class="metric-label">CAD & FEA Models</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" data-count="99">0</div>
+              <span class="unit">%</span>
+              <div class="metric-label">Simulation Precision</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" data-count="2">0</div>
+              <span class="unit">nd</span>
+              <div class="metric-label">Year @ RIT</div>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#workbench" class="primary-btn glow-effect">
+              <i class="fa-solid fa-play"></i> Launch CAD Workbench
+            </a>
+            <a href="#projects" class="secondary-btn">
+              <i class="fa-solid fa-eye"></i> View 3D Projects
+            </a>
+          </div>
+
+          <div class="tech-stack-row">
+            <span class="tech-tag"><i class="fa-solid fa-cube"></i> SolidWorks</span>
+            <span class="tech-tag"><i class="fa-solid fa-drafting-compass"></i> AutoCAD</span>
+            <span class="tech-tag"><i class="fa-solid fa-chart-line"></i> ANSYS FEA</span>
+            <span class="tech-tag"><i class="fa-solid fa-code"></i> Python & MATLAB</span>
+            <span class="tech-tag"><i class="fa-solid fa-robot"></i> Arduino</span>
+          </div>
+        </div>
+
+        <!-- HERO 3D CANVAS INTERACTIVE STAGE -->
+        <div class="hero-visual" data-reveal="right">
+          <div class="stage-frame">
+            <div class="stage-header">
+              <div class="stage-dot red"></div>
+              <div class="stage-dot yellow"></div>
+              <div class="stage-dot green"></div>
+              <span class="stage-title">KINEMATIC_GEAR_ASSEMBLY.CAD3D</span>
+              <span class="stage-fps" id="fps-counter">60 FPS</span>
+            </div>
+
+            <!-- 3D Gear Canvas -->
+            <div class="canvas-wrapper">
+              <canvas id="gear-3d-canvas"></canvas>
+              
+              <!-- Canvas HUD Overlay -->
+              <div class="canvas-hud top-left">
+                <div class="hud-item"><span class="hud-lbl">GEAR RATIO:</span> <span class="hud-val">4 : 1</span></div>
+                <div class="hud-item"><span class="hud-lbl">RPM READOUT:</span> <span class="hud-val" id="hud-rpm">1200</span></div>
+              </div>
+              <div class="canvas-hud top-right">
+                <div class="hud-item"><span class="hud-lbl">SYS STATUS:</span> <span class="hud-val green">OPTIMAL</span></div>
+                <div class="hud-item"><span class="hud-lbl">MESH NODES:</span> <span class="hud-val">14,820</span></div>
+              </div>
+
+              <!-- Interactive Controls Overlay -->
+              <div class="canvas-controls">
+                <button id="btn-explode" class="hud-btn" title="Toggle Exploded View">
+                  <i class="fa-solid fa-arrows-split-up-and-left"></i> Explode View
+                </button>
+                <button id="btn-wireframe" class="hud-btn active" title="Toggle Wireframe Blueprint">
+                  <i class="fa-solid fa-border-all"></i> Wireframe
+                </button>
+                <div class="rpm-slider-box">
+                  <label for="hero-rpm-slider">RPM:</label>
+                  <input type="range" id="hero-rpm-slider" min="100" max="3000" value="1200" step="50">
+                </div>
+              </div>
+
+              <div class="canvas-drag-hint">
+                <i class="fa-solid fa-hand-pointer"></i> Drag to rotate 3D Assembly
+              </div>
+            </div>
+
+            <div class="stage-footer">
+              <div class="badge-mini">
+                <img src="abul_faris_bw.jpg" alt="Abul Faris - Rajalakshmi Institute of Technology" class="hero-badge-img">
+                <div>
+                  <strong>Abul Faris</strong>
+                  <span>Rajalakshmi Institute Of Technology</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal="up">
+          <div class="section-tag"><i class="fa-solid fa-compass"></i> PROFILE OVERVIEW</div>
+          <h2 class="section-title">ABOUT ABUL FARIS</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Photo Showcase Card -->
+          <div class="about-photo-card glass-panel" data-reveal="left">
+            <div class="photo-frame">
+              <img src="abul_faris_orange.jpg" alt="Abul Faris - Mechanical Engineering Student at RIT" class="profile-photo">
+              <div class="photo-badge-bar">
+                <div class="photo-tag"><i class="fa-solid fa-gear spinning-gear"></i> ABUL FARIS</div>
+                <div class="photo-sub">RIT MECHANICAL '29</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 1: Who Am I -->
+          <div class="about-card glass-panel" data-reveal="up">
+            <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+            <h3>Passionate Mechanical Engineer</h3>
+            <p>
+              I am currently pursuing my <strong>Bachelor of Engineering in Mechanical Engineering (2nd Year)</strong> 
+              at the prestigious <strong>Rajalakshmi Institute Of Technology (RIT)</strong>, Chennai.
+            </p>
+            <p>
+              My engineering philosophy revolves around combining classical mechanical principles with modern digital automation. 
+              From intricate planetary gear mechanisms to aerodynamic drone chassis and high-efficiency thermal exchangers, I love bringing ideas from concept to 3D CAD modeling and finite element simulation.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Deep interest in Kinematics, Dynamics & CAD</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Hands-on with ANSYS Structural & Thermal CFD</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Robotics & Mechatronics Programming</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Core Engineering Pillars -->
+          <div class="about-card glass-panel" data-reveal="right">
+            <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+            <h3>Engineering Focus Areas</h3>
+            <div class="pillars-list">
+              <div class="pillar-box">
+                <div class="pillar-head">
+                  <i class="fa-solid fa-cube"></i>
+                  <h4>3D Computer-Aided Design</h4>
+                </div>
+                <p>Creating accurate 3D parametric models, complex assemblies, and production-ready technical drawings in SolidWorks & AutoCAD.</p>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-head">
+                  <i class="fa-solid fa-volcano"></i>
+                  <h4>Thermal & Fluid Dynamics</h4>
+                </div>
+                <p>Analyzing fluid flow, heat exchangers, and thermal dissipation systems using first-principles thermodynamics and CFD.</p>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-head">
+                  <i class="fa-solid fa-robot"></i>
+                  <h4>Mechatronics & Robotics</h4>
+                </div>
+                <p>Integrating mechanical mechanisms with Arduino microcontrollers, sensors, and Python automation for smart kinetic systems.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & RIT HIGHLIGHT SECTION -->
+    <section id="education" class="education-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal="up">
+          <div class="section-tag"><i class="fa-solid fa-graduation-cap"></i> ACADEMIC ROADMAP</div>
+          <h2 class="section-title">RAJALAKSHMI INSTITUTE OF TECHNOLOGY</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="rit-banner glass-panel" data-reveal="up">
+          <div class="rit-badge-col">
+            <div class="rit-photo-box">
+              <img src="abul_faris_bw.jpg" alt="Abul Faris Student" class="rit-student-photo">
+            </div>
+            <div class="rit-status">STUDENT BATCH 2025 - 2029</div>
+          </div>
+          <div class="rit-details-col">
+            <h3>B.E. Mechanical Engineering — 2nd Year</h3>
+            <div class="institution-name"><i class="fa-solid fa-location-dot"></i> Rajalakshmi Institute Of Technology, Chennai, India</div>
+            <p>
+              Gaining strong theoretical foundations and practical laboratory experience in mechanical design, manufacturing technology, fluid machinery, machine dynamics, and computer-aided engineering.
+            </p>
+            <div class="coursework-tags">
+              <span>Engineering Mechanics</span>
+              <span>Thermodynamics</span>
+              <span>Kinematics of Machinery</span>
+              <span>Strength of Materials</span>
+              <span>Fluid Mechanics & Machinery</span>
+              <span>Manufacturing Processes</span>
+              <span>CAD / CAM Lab</span>
+              <span>Python & C Programming</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Journey Timeline -->
+        <div class="timeline-wrapper">
+          <h3 class="timeline-title" data-reveal="up"><i class="fa-solid fa-route"></i> Engineering Milestones Timeline</h3>
+          
+          <div class="timeline">
+            <div class="timeline-item left" data-reveal="left">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content glass-panel">
+                <span class="timeline-date">2024 — Semester 1 & 2</span>
+                <h4>First Year Fundamentals @ RIT</h4>
+                <p>Built solid groundwork in Engineering Graphics, Physics, Workshop Manufacturing, and Computer Programming. Developed initial passion for 3D modeling.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item right" data-reveal="right">
+              <div class="timeline-dot active"></div>
+              <div class="timeline-content glass-panel highlight-border">
+                <span class="timeline-date">2025 — Semester 3 & 4 (CURRENT)</span>
+                <h4>Second Year Mechanical Core @ RIT</h4>
+                <p>Deep-diving into Kinematics of Machinery, Fluid Dynamics, SolidWorks Parametric Assemblies, FEA stress analysis, and Mechatronics prototypes.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item left" data-reveal="left">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content glass-panel">
+                <span class="timeline-date">2026 - 2029 — Upcoming</span>
+                <h4>Specialization & Capstone Innovation</h4>
+                <p>Aiming for advanced robotics projects, CFD thermal solver development, industry internships, and published research in mechanical systems design.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS DASHBOARD & GAUGES -->
+    <section id="skills" class="skills-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal="up">
+          <div class="section-tag"><i class="fa-solid fa-sliders"></i> TECHNICAL COMPETENCIES</div>
+          <h2 class="section-title">ENGINEERING SKILLS & TOOLKIT</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Gauge Grid -->
+        <div class="skills-grid">
+
+          <div class="skill-card glass-panel" data-reveal="up">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" data-percent="95" style="--percent: 95; --color: #00f0ff;"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-percent" style="color: #00f0ff;">95%</span>
+                <span class="gauge-lbl">EXPERT</span>
+              </div>
+            </div>
+            <h4>SolidWorks 3D CAD</h4>
+            <p>Parametric Part Modeling, Complex Assemblies, Mating, Motion Study & Drafting.</p>
+          </div>
+
+          <div class="skill-card glass-panel" data-reveal="up" data-delay="100">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" data-percent="90" style="--percent: 90; --color: #00ffaa;"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-percent" style="color: #00ffaa;">90%</span>
+                <span class="gauge-lbl">PRO</span>
+              </div>
+            </div>
+            <h4>AutoCAD 2D Drafting</h4>
+            <p>GD&T, Orthographic & Isometric Schematics, Layer Layouts & Dimensioning.</p>
+          </div>
+
+          <div class="skill-card glass-panel" data-reveal="up" data-delay="200">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" data-percent="88" style="--percent: 88; --color: #ffaa00;"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-percent" style="color: #ffaa00;">88%</span>
+                <span class="gauge-lbl">ADVANCED</span>
+              </div>
+            </div>
+            <h4>ANSYS Structural FEA</h4>
+            <p>Static Structural Analysis, Stress Concentration Heatmaps, Deformation & Safety Factor.</p>
+          </div>
+
+          <div class="skill-card glass-panel" data-reveal="up" data-delay="300">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" data-percent="85" style="--percent: 85; --color: #ff0077;"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-percent" style="color: #ff0077;">85%</span>
+                <span class="gauge-lbl">PROFICIENT</span>
+              </div>
+            </div>
+            <h4>CFD & Thermal Flow</h4>
+            <p>Heat Transfer Analysis, Fluid Velocity Vectors & Pressure Drop Simulation.</p>
+          </div>
+
+          <div class="skill-card glass-panel" data-reveal="up" data-delay="400">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" data-percent="92" style="--percent: 92; --color: #9d00ff;"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-percent" style="color: #9d00ff;">92%</span>
+                <span class="gauge-lbl">EXPERT</span>
+              </div>
+            </div>
+            <h4>Kinematics & Mechanisms</h4>
+            <p>Gear Trains, Cam-Followers, 4-Bar Linkages & Velocity Diagrams.</p>
+          </div>
+
+          <div class="skill-card glass-panel" data-reveal="up" data-delay="500">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" data-percent="86" style="--percent: 86; --color: #00f0ff;"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-percent" style="color: #00f0ff;">86%</span>
+                <span class="gauge-lbl">INTERMEDIATE</span>
+              </div>
+            </div>
+            <h4>Python & MATLAB</h4>
+            <p>Numerical Methods, Dynamic System Simulation & Automated Scripting.</p>
+          </div>
+
+        </div>
+
+        <!-- Additional Tool badges -->
+        <div class="tool-badges-panel glass-panel" data-reveal="up">
+          <span class="badge-title"><i class="fa-solid fa-toolbox"></i> SOFTWARE & HARDWARE SUITE:</span>
+          <div class="badges-flex">
+            <span class="chip"><i class="fa-solid fa-cube"></i> Fusion 360</span>
+            <span class="chip"><i class="fa-solid fa-print"></i> Cura 3D Printing</span>
+            <span class="chip"><i class="fa-solid fa-microchip"></i> Arduino IDE</span>
+            <span class="chip"><i class="fa-solid fa-calculator"></i> MATLAB Simulink</span>
+            <span class="chip"><i class="fa-solid fa-layer-group"></i> Mastercam</span>
+            <span class="chip"><i class="fa-solid fa-file-code"></i> C / C++</span>
+            <span class="chip"><i class="fa-solid fa-vial"></i> LabVIEW</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE SECTION -->
+    <section id="projects" class="projects-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal="up">
+          <div class="section-tag"><i class="fa-solid fa-cubes-stacked"></i> ENGINEERING PORTFOLIO</div>
+          <h2 class="section-title">FEATURED 3D & CAD PROJECTS</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-bar" data-reveal="up">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="cad">3D CAD & Kinematics</button>
+          <button class="filter-btn" data-filter="fea">FEA & Thermal CFD</button>
+          <button class="filter-btn" data-filter="robotics">Mechatronics</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+
+          <!-- Project Card 1 -->
+          <div class="project-card glass-panel" data-category="cad" data-reveal="up">
+            <div class="project-thumb">
+              <img src="project_gear.png" alt="Planetary Gearbox System">
+              <div class="project-overlay">
+                <button class="open-modal-btn" data-project="project-1">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i> Inspect Blueprint & 3D Specs
+                </button>
+              </div>
+              <span class="category-chip">CAD & KINEMATICS</span>
+            </div>
+            <div class="project-info">
+              <h3>Planetary Gearbox Transmission System</h3>
+              <p>Precision engineered planetary gear assembly designed for high-torque motor applications with low backlash.</p>
+              <div class="project-specs-mini">
+                <span><i class="fa-solid fa-gear"></i> Ratio: 4:1</span>
+                <span><i class="fa-solid fa-gauge"></i> Max RPM: 1200</span>
+                <span><i class="fa-solid fa-weight-hanging"></i> Alloy Steel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div class="project-card glass-panel" data-category="fea" data-reveal="up" data-delay="100">
+            <div class="project-thumb">
+              <img src="project_drone.png" alt="Drone Frame FEA Analysis">
+              <div class="project-overlay">
+                <button class="open-modal-btn" data-project="project-2">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i> Inspect Blueprint & 3D Specs
+                </button>
+              </div>
+              <span class="category-chip">FEA & STRUCTURAL</span>
+            </div>
+            <div class="project-info">
+              <h3>Quadcopter Drone Chassis FEA Optimization</h3>
+              <p>Topological optimization and Von-Mises stress heatmap simulation of a carbon-fiber aerodynamic drone frame under 15G impact load.</p>
+              <div class="project-specs-mini">
+                <span><i class="fa-solid fa-feather"></i> Weight: 420g</span>
+                <span><i class="fa-solid fa-shield-halved"></i> Safety Factor: 2.8</span>
+                <span><i class="fa-solid fa-chart-pie"></i> ANSYS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Card 3 -->
+          <div class="project-card glass-panel" data-category="fea" data-reveal="up" data-delay="200">
+            <div class="project-thumb">
+              <img src="project_thermal.png" alt="Counter-Flow Heat Exchanger">
+              <div class="project-overlay">
+                <button class="open-modal-btn" data-project="project-3">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i> Inspect Blueprint & 3D Specs
+                </button>
+              </div>
+              <span class="category-chip">THERMAL CFD</span>
+            </div>
+            <div class="project-info">
+              <h3>Shell & Tube Thermal Exchanger CFD</h3>
+              <p>Computational Fluid Dynamics simulation of turbulent fluid flow and thermal dissipation across copper micro-fin conduits.</p>
+              <div class="project-specs-mini">
+                <span><i class="fa-solid fa-temperature-arrow-up"></i> +34% Heat Flux</span>
+                <span><i class="fa-solid fa-water"></i> CFD Fluent</span>
+                <span><i class="fa-solid fa-flask"></i> Copper Matrix</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Card 4 -->
+          <div class="project-card glass-panel" data-category="robotics" data-reveal="up" data-delay="300">
+            <div class="project-thumb project-vector-thumb">
+              <div class="vector-robot-box">
+                <i class="fa-solid fa-robot vector-icon"></i>
+                <div class="vector-grid"></div>
+              </div>
+              <div class="project-overlay">
+                <button class="open-modal-btn" data-project="project-4">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i> Inspect Blueprint & 3D Specs
+                </button>
+              </div>
+              <span class="category-chip">MECHATRONICS</span>
+            </div>
+            <div class="project-info">
+              <h3>Autonomous Obstacle Rover with PID Steering</h3>
+              <p>Mechatronic mobile robot featuring custom CAD chassis, dual DC gear motors, ultrasonic distance sensing, and Arduino PID control loop.</p>
+              <div class="project-specs-mini">
+                <span><i class="fa-solid fa-microchip"></i> Arduino Uno</span>
+                <span><i class="fa-solid fa-wave-square"></i> PID Control</span>
+                <span><i class="fa-solid fa-print"></i> 3D Printed</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CAD WORKBENCH / PHYSICS SANDBOX -->
+    <section id="workbench" class="workbench-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal="up">
+          <div class="section-tag"><i class="fa-solid fa-flask-vial"></i> LIVE PHYSICS SANDBOX</div>
+          <h2 class="section-title">INTERACTIVE CAD PARAMETER WORKBENCH</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="workbench-box glass-panel" data-reveal="up">
+          <div class="workbench-header-bar">
+            <div class="wb-title"><i class="fa-solid fa-sliders"></i> KINEMATIC & TORQUE SIMULATOR — REALTIME CANVAS ENGINE</div>
+            <div class="wb-status"><span class="pulse-green"></span> SOLVER: ONLINE</div>
+          </div>
+
+          <div class="workbench-grid">
+            <!-- Controls Panel -->
+            <div class="wb-controls">
+              <h3><i class="fa-solid fa-gears"></i> Input Parameters</h3>
+              
+              <div class="control-group">
+                <div class="control-label">
+                  <span>GEAR RATIO (Driver : Driven):</span>
+                  <span class="val-display" id="val-ratio">3.0 : 1</span>
+                </div>
+                <input type="range" id="input-ratio" min="1.0" max="6.0" value="3.0" step="0.5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>INPUT MOTOR SPEED (RPM):</span>
+                  <span class="val-display" id="val-rpm">1500 RPM</span>
+                </div>
+                <input type="range" id="input-rpm" min="200" max="4000" value="1500" step="100">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>TORQUE LOAD (N·m):</span>
+                  <span class="val-display" id="val-torque">25 N·m</span>
+                </div>
+                <input type="range" id="input-torque" min="5" max="80" value="25" step="5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>MATERIAL SELECTION:</span>
+                </div>
+                <select id="select-material" class="wb-select">
+                  <option value="steel">Structural Steel (AISI 1045) — Tensile: 625 MPa</option>
+                  <option value="alum">Aluminum Alloy (6061-T6) — Tensile: 310 MPa</option>
+                  <option value="titanium">Titanium Grade 5 (Ti-6Al-4V) — Tensile: 950 MPa</option>
+                </select>
+              </div>
+
+              <div class="wb-telemetry">
+                <div class="telemetry-card">
+                  <span class="lbl">OUTPUT TORQUE:</span>
+                  <span class="val cyan" id="out-torque">75.0 N·m</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="lbl">OUTPUT SPEED:</span>
+                  <span class="val green" id="out-speed">500 RPM</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="lbl">MECHANICAL POWER:</span>
+                  <span class="val amber" id="out-power">3.93 kW</span>
+                </div>
+                <div class="telemetry-card">
+                  <span class="lbl">SAFETY FACTOR (FoS):</span>
+                  <span class="val purple" id="out-fos">3.42 (SAFE)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canvas Graph & Live Mechanical Engine -->
+            <div class="wb-visualizer">
+              <div class="wb-tabs">
+                <button class="wb-tab active" data-tab="graph">Torque & Power Curve Graph</button>
+                <button class="wb-tab" data-tab="anim">Live Gear Motion Canvas</button>
+              </div>
+
+              <div class="wb-canvas-container">
+                <canvas id="wb-canvas"></canvas>
+              </div>
+
+              <div class="wb-footer-notes">
+                <i class="fa-solid fa-circle-info"></i> Real-time calculation based on mechanical equations: 
+                <code>Power (kW) = (Torque × RPM) / 9549</code> | <code>FoS = Yield Stress / Active Von-Mises Stress</code>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal="up">
+          <div class="section-tag"><i class="fa-solid fa-paper-plane"></i> GET IN TOUCH</div>
+          <h2 class="section-title">CONTACT ABUL FARIS</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Direct Info -->
+          <div class="contact-info-card glass-panel" data-reveal="left">
+            <h3>Let's Engineer Something Great Together!</h3>
+            <p>
+              Open to internship opportunities, mechanical design projects, robotics research collaborations, and CAD consulting.
+            </p>
+
+            <div class="contact-methods">
+              <div class="c-item">
+                <div class="c-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                <div>
+                  <strong>Institution</strong>
+                  <span>Rajalakshmi Institute Of Technology (RIT)</span>
+                </div>
+              </div>
+
+              <div class="c-item">
+                <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <strong>Location</strong>
+                  <span>Chennai, Tamil Nadu, India</span>
+                </div>
+              </div>
+
+              <div class="c-item">
+                <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <strong>Email Address</strong>
+                  <a href="mailto:abulfaris222@gmail.com" class="c-link">abulfaris222@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="c-item">
+                <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <strong>Phone Number</strong>
+                  <a href="tel:+919176531869" class="c-link">+91 9176531869</a>
+                </div>
+              </div>
+
+              <div class="c-item">
+                <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                  <strong>Academic Status</strong>
+                  <span>2nd Year B.E. Mechanical Engineering (Graduating '29)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links-row">
+              <a href="https://www.linkedin.com/in/abul-faris-6497a9386" target="_blank" rel="noopener" class="social-btn" title="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://github.com/abulfaris222" target="_blank" rel="noopener" class="social-btn" title="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+              <a href="https://www.instagram.com/ft.faris.xo" target="_blank" rel="noopener" class="social-btn" title="Instagram Profile"><i class="fa-brands fa-instagram"></i></a>
+              <a href="mailto:abulfaris222@gmail.com" class="social-btn" title="Send Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+
+          <!-- Contact Form Terminal -->
+          <div class="contact-form-card glass-panel" data-reveal="right">
+            <div class="terminal-header">
+              <div class="term-dot red"></div>
+              <div class="term-dot yellow"></div>
+              <div class="term-dot green"></div>
+              <span class="term-title">DISPATCH_MESSAGE.EXE</span>
+            </div>
+
+            <form id="contact-form" class="cyber-form">
+              <div class="form-group">
+                <label for="form-name"><i class="fa-solid fa-user"></i> Your Name / Organization</label>
+                <input type="text" id="form-name" placeholder="e.g. Dr. Ramesh / Tesla Motors" required>
+              </div>
+
+              <div class="form-group">
+                <label for="form-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                <input type="email" id="form-email" placeholder="e.g. contact@company.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="form-subject"><i class="fa-solid fa-heading"></i> Subject</label>
+                <input type="text" id="form-subject" placeholder="e.g. Internship Opportunity / CAD Project" required>
+              </div>
+
+              <div class="form-group">
+                <label for="form-message"><i class="fa-solid fa-message"></i> Message Payload</label>
+                <textarea id="form-message" rows="4" placeholder="Hello Abul Faris, I am interested in discussing your mechanical projects..." required></textarea>
+              </div>
+
+              <button type="submit" class="primary-btn glow-effect full-width" id="submit-btn">
+                <span><i class="fa-solid fa-paper-plane"></i> TRANSMIT MESSAGE</span>
+              </button>
+            </form>
+
+            <div id="form-status" class="form-status-box hidden"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <i class="fa-solid fa-gear spinning-gear"></i> ABUL FARIS
+        </div>
+        <p>Mechanical Engineering Student | Rajalakshmi Institute Of Technology</p>
+      </div>
+
+      <div class="footer-center">
+        <span>© 2026 Abul Faris. All Rights Reserved.</span>
+      </div>
+
+      <div class="footer-right">
+        <a href="#hero" class="back-to-top" title="Back to top">
+          <i class="fa-solid fa-arrow-up"></i> Top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-card glass-panel">
+      <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamically injected via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
